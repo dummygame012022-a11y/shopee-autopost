@@ -1,0 +1,60 @@
+Totskie Apps Auto-Post
+
+Mo-post sa Facebook Page (ug Instagram, kung gusto) kada adlaw gikan sa posts.json. Walay bayad nga AI, ug ikaw ang nagsulat sa tanang post.
+
+Files
+
+• autopost.py - ang script
+• posts.json - ang queue sa mga post (10 ka starter)
+• .github/workflows/autopost.yml - scheduler (ibutang ang autopost.yml sa maong folder)
+
+Setup
+
+1. Meta developer app
+
+1. Adtoa ang developers.facebook.com, himoa ang app (Business type).
+2. Sa Graph API Explorer, kuhaa ang user token nga naay permissions nga kasagaran gikinahanglan sa Page posting (pages_show_list, pages_read_engagement, pages_manage_posts). Para sa Instagram, idugang ang instagram_basic ug instagram_content_publish. Susiha ang kasamtangang listahan sa Meta docs.
+3. Himoa nga long-lived ang token, unya tawga ang /me/accounts aron makuha ang Page ID ug Page access token sa Totskie Apps.
+4. Samtang naa sa Development Mode ang app, ikaw (ang admin) ra ang makagamit niini, ug igo na kini para sa imong kaugalingong Page.
+
+2. GitHub secrets
+
+Sa repo: Settings > Secrets and variables > Actions
+
+Secrets:
+
+• PAGE_ID
+• PAGE_ACCESS_TOKEN
+• IG_USER_ID (optional, Instagram Business/Creator nga naka-link sa Page)
+
+Variables (optional):
+
+• IMAGE_BASE_URL pananglitan https://raw.githubusercontent.com/USERNAME/REPO/main/images
+
+Ayaw ibutang ang token sa code o sa posts.json.
+
+3. Test una
+
+Sa imong computer:
+
+DRY_RUN=1 python autopost.py
+
+Ipakita lang niini ang sunod nga ipost, walay tinuod nga post.
+
+Unya sa GitHub: Actions > Auto post > Run workflow, aron makita nga mo-work.
+
+Pagdugang og post
+
+Dugangi ang posts.json:
+
+{ "id": 11, "image": "demo1.jpg", "caption": "Imong text dinhi" }
+• image gibiyaan nga walay sulod = text-only post (Facebook ra).
+• image = ngalan sa file (kung naay IMAGE_BASE_URL) o tibuok URL. Ang litrato kinahanglan nga public nga URL, tungod kay kuhaon kini sa Meta. Kung private ang repo, dili kini mo-work.
+• Ang Instagram mo-post lang kung naay litrato ug IG_USER_ID.
+
+Mga timaan
+
+• Usa ka post kada run. Kung mahurot ang queue, mo-print lang kini og mensahe. Ibutang ang RECYCLE=1 sa workflow kung gusto nimo nga mag-balik gikan sa sinugdan.
+• Ang GitHub scheduled workflows mahimong ma-delay o ma-pause kung dugay nang walay activity sa repo. Kung mahunong, i-enable balik sa Actions tab.
+• Ang Page tokens mahimong mawala kung usbon nimo ang password sa Facebook o tangtangon ang access sa app, busa susiha kung mo-error ang post.
+• Ang mga lagda sa Meta kasagaran mausab. Basaha ang ilang kasamtangang docs.
