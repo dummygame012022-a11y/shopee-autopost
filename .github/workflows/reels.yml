@@ -1,0 +1,40 @@
+name: Auto reels
+
+on:
+  schedule:
+    - cron: "0 11 * * *"   # 7:00 PM sa Pilipinas
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: autoreels
+  cancel-in-progress: false
+
+jobs:
+  reel:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - run: pip install requests
+
+      - name: Run reels
+        env:
+          PAGE_ID: ${{ secrets.PAGE_ID }}
+          PAGE_ACCESS_TOKEN: ${{ secrets.PAGE_ACCESS_TOKEN }}
+        run: python reels.py
+
+      - name: Save posted state
+        if: always()
+        run: |
+          git config user.name "autoreels-bot"
+          git config user.email "autoreels-bot@users.noreply.github.com"
+          git add reels.json
+          git diff --cached --quiet || git commit -m "reels: update queue"
+          git push
