@@ -23,8 +23,11 @@ def save(items):
 def main():
     items = load()
     item = next((i for i in items if not i.get("posted_at")), None)
+    if not item and items:
+        item = min(items, key=lambda i: i["posted_at"])
+        print("Loop: reposting the oldest reel.")
     if not item:
-        print("No reels left in the queue.")
+        print("No reels in the queue.")
         return
 
     path = os.path.join("videos", item["video"])

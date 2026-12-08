@@ -2,7 +2,7 @@ name: Auto reels
 
 on:
   schedule:
-    - cron: "0 11 * * *"   # 7:00 PM sa Pilipinas
+    - cron: "17 11 * * *"   # 7:17 PM sa Pilipinas
   workflow_dispatch: {}
 
 permissions:
