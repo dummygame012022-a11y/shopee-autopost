@@ -1,9 +1,6 @@
 name: Auto reels
 
 on:
-  schedule:
-    - cron: "10 4 * * *"   # 12:00 PM
-    - cron: "5 12 * * *"   # 8:00 PM
   workflow_dispatch: {}
 
 permissions:
